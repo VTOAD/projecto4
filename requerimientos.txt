@@ -1,0 +1,15 @@
+REQUERIMIENTOS FUNCIONALES
+RF-01: Registrar, modificar, eliminar y listar destinos turísticos.
+RF-02: Crear paquetes con múltiples destinos, fechas y costo.
+RF-03: Consultar la disponibilidad de paquetes.
+RF-04: Registrar usuarios y permitir su autenticación.
+RF-05: Crear reservas de paquetes para usuarios autenticados.
+RF-06: Consultar el historial de reservas.
+RF-07: Actualizar o cancelar reservas.
+
+REQUERIMIENTOS NO FUNCIONALES
+RNF-01: Persistir datos en SQLite.
+RNF-02: Validar entradas obligatorias y formatos.
+RNF-03: Proteger contraseñas mediante hash y salt.
+RNF-04: Mostrar mensajes claros ante errores.
+RNF-05: Aplicar encapsulación y separación por capas.
