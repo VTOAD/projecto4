@@ -1,42 +1,78 @@
-# Viajes Aventura
+# JSONPlaceholder CRUD
 
-Aplicación CLI en Python para gestionar destinos turísticos, paquetes y reservas.
+Aplicación de consola en Python para consultar y ejecutar operaciones CRUD sobre
+los recursos de JSONPlaceholder: `posts`, `comments`, `albums`, `photos`, `todos`
+y `users`.
+
+La aplicación sigue el orden de capas del repositorio indicado por el docente:
+`auxiliares`, `negocio`, `presentación` y `main.py`. Cada recurso cuenta con un
+módulo de negocio y otro de presentación, con sus operaciones en orden: GET
+general, GET por ID, POST, PUT y DELETE. `cliente_api.py` y
+`presentacion_recursos.py` reúnen validaciones y tareas comunes.
+
+## Estructura
+
+```text
+auxiliares/
+    __init__.py
+    menus.py
+    urls.py
+negocio/
+    cliente_api.py
+    __init__.py
+    negocio_posts.py
+    negocio_comments.py
+    negocio_albums.py
+    negocio_photos.py
+    negocio_todos.py
+    negocio_users.py
+presentación/
+    __init__.py
+    menu_api.py
+    presentacion_posts.py
+    presentacion_comments.py
+    presentacion_albums.py
+    presentacion_photos.py
+    presentacion_todos.py
+    presentacion_users.py
+    presentacion_recursos.py
+main.py
+tests/
+    test_jsonplaceholder.py
+```
 
 ## Requisitos
 
 - Python 3.10 o superior.
-- No requiere paquetes externos.
+- Dependencias instaladas desde `requerimientos.txt`.
+- Conexión a Internet para comunicarse con `https://jsonplaceholder.typicode.com`.
 
-## Ejecución
+## Instalación y ejecución
 
-Desde la carpeta `projecto4`:
+Desde esta carpeta, instala las dependencias y ejecuta:
 
 ```powershell
-python main.py
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requerimientos.txt
+.\.venv\Scripts\python.exe main.py
 ```
 
-La base de datos SQLite se crea automáticamente en `viajes_aventura.db`.
+En el menú principal selecciona un recurso. Cada submenú permite consultar,
+crear, actualizar y eliminar registros, además de volver al menú principal.
 
-## Funcionalidades
+Los identificadores deben ser enteros positivos. También se validan correos en
+`comments` y `users`, URLs HTTP/HTTPS en `photos`, y coordenadas numéricas en
+`users`. Las solicitudes HTTP controlan respuestas no exitosas y fallos de
+conexión, mostrando mensajes comprensibles.
 
-- Registro e inicio de sesión con contraseñas protegidas mediante PBKDF2-SHA256 y salt.
-- CRUD de destinos con costo base.
-- CRUD de paquetes con costo calculado a partir de sus destinos.
-- Consulta de itinerario, fechas y disponibilidad de los paquetes.
-- Creación, consulta, actualización y cancelación de reservas; los cambios sincronizan los cupos.
-- Capacidad total y cupos disponibles sincronizados al editar o cancelar reservas.
-- Rechazo de paquetes con fecha de inicio pasada.
-- Acceso de administración restringido al primer usuario registrado; los siguientes se registran como clientes.
+## Consideración sobre JSONPlaceholder
 
-El primer registro es una configuración inicial para esta aplicación académica local. En una
-instalación real, la creación y recuperación de cuentas administradoras debe realizarse mediante
-un procedimiento controlado.
+JSONPlaceholder es una API de pruebas: POST, PUT y DELETE responden a las
+solicitudes, pero no guardan cambios persistentes. La aplicación muestra las
+respuestas recibidas sin asumir que los datos hayan quedado almacenados.
 
 ## Pruebas
 
 ```powershell
-python -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
-
-Los cambios de esquema compatibles se aplican al iniciar la aplicación, conservando la base de
-datos SQLite existente.
